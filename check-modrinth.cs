@@ -10,7 +10,7 @@ var yamlDeserializer = new DeserializerBuilder().Build();
 
 var fileContents = await File.ReadAllTextAsync("mods.yml");
 var yaml = yamlDeserializer.Deserialize<Dictionary<string, object>>(fileContents);
-var modIds = ((string)yaml["MODRINTH_PROJECTS"]).Split('\n', '\r');
+var modIds = ((string)yaml["MODRINTH_PROJECTS"]).Split('\n', '\r').Where(x => !string.IsNullOrWhiteSpace(x));
 var gameVersion = (string)yaml["VERSION"];
 
 var available = new ConcurrentDictionary<string, bool>();
